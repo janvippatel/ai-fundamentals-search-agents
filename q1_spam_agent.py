@@ -15,7 +15,7 @@ class SimpleReflexSpamAgent:
             return {line.strip().lower() for line in f.readlines()}
 
     def sense_environment(self, eml_filepath):
-        """Sensor: Reads the .eml file and extracts the percept (domain and body)."""
+        #Sensor: Reads the .eml file and extracts the percept (domain and body).
         with open(eml_filepath, 'r', encoding='utf-8') as f:
             msg = email.message_from_file(f)
         
@@ -37,7 +37,7 @@ class SimpleReflexSpamAgent:
         return domain, body.lower()
 
     def decide_action(self, domain, body):
-        """Condition-Action Rules for the Simple Reflex Agent"""
+        #Condition-Action Rules for the Simple Reflex Agent
         if domain in self.restrict_list:
             return "spam"
         
@@ -52,7 +52,7 @@ class SimpleReflexSpamAgent:
         return "inbox"
 
     def act(self, action, source_filepath, spam_dir, inbox_dir):
-        """Actuator: Moves the file to the determined directory."""
+        #Actuator: Moves the file to the determined directory.
         filename = os.path.basename(source_filepath)
         if action == "spam":
             shutil.move(source_filepath, os.path.join(spam_dir, filename))

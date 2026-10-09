@@ -89,3 +89,10 @@ def print_solution(node):
             print(f"Empty {names[action[1]]} -> {state}")
         else:
             print(f"Pour from {names[action[1]]} to {names[action[2]]} -> {state}")
+
+
+#view the step-by-step solution for the Water Jug Search problem
+if __name__ == "__main__":
+       problem = WaterJugProblem()
+       goal = BREADTH_FIRST_SEARCH(problem)
+       print_solution(goal)
